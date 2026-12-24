@@ -8,7 +8,7 @@ Cregis Custody OpenPlatform（银行级加密资产托管开放平台）官方 S
 
 | SDK | 仓库 | 安装 | 适用场景 |
 |-----|------|------|---------|
-| **Java** | [cregis-kit/openplatform-java](https://github.com/cregis-kit/openplatform-java) | Maven Central `com.cregis:cregis-sdk-core` · JitPack | 服务端接入（JDK 21） |
+| **Java** | [cregis-kit/openplatform-java](https://github.com/cregis-kit/openplatform-java) | Maven Central `io.github.cregis-kit:openplatform-sdk` · JitPack | 服务端接入（JDK 21） |
 | **Node.js** | [cregis-kit/openplatform-node](https://github.com/cregis-kit/openplatform-node) | `npm install @cregis-kit/openplatform-node` | 服务端接入（Node.js ≥ 18） |
 | **WebKit** | [cregis-kit/openplatform-webkit](https://github.com/cregis-kit/openplatform-webkit) | `npm install @cregis-kit/openplatform-webkit` | 浏览器内嵌 OAuth 授权页 |
 
@@ -18,13 +18,13 @@ Cregis Custody OpenPlatform（银行级加密资产托管开放平台）官方 S
 
 ```xml
 <dependency>
-  <groupId>com.cregis</groupId>
-  <artifactId>cregis-sdk-core</artifactId>
-  <version>1.1.0</version>
+  <groupId>io.github.cregis-kit</groupId>
+  <artifactId>openplatform-sdk</artifactId>
+  <version>1.2.9</version>
 </dependency>
 ```
 
-版本以 [Maven Central](https://central.sonatype.com/artifact/com.cregis/cregis-sdk-core) 为准；也可通过 JitPack 按 tag 构建：
+版本以 [Maven Central](https://central.sonatype.com/artifact/io.github.cregis-kit/openplatform-sdk) 为准；也可通过 JitPack 按 tag 构建：
 `com.github.cregis-kit:openplatform-java:<tag>`（如 `java-sdk-v1.2.9`）。
 
 ### Node.js
@@ -63,7 +63,7 @@ import { CregisWebSDK } from '@cregis-kit/openplatform-webkit';
 
 ## 链接
 
-- Maven Central：<https://central.sonatype.com/artifact/com.cregis/cregis-sdk-core>
+- Maven Central：<https://central.sonatype.com/artifact/io.github.cregis-kit/openplatform-sdk>
 - npm：<https://www.npmjs.com/package/@cregis-kit/openplatform-node> · <https://www.npmjs.com/package/@cregis-kit/openplatform-webkit>
 - JitPack：<https://jitpack.io/#cregis-kit/openplatform-java>
 - 各 SDK 的完整 API Reference、认证与签名说明见各自仓库的 `README.md`
