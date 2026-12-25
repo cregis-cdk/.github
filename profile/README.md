@@ -11,6 +11,16 @@
 
 **Cregis Custody Dev Kit** 是 Cregis Custody（银行级加密资产托管开放平台）的**官方开发工具管理组织** —— 提供 Java、Node.js、WebKit、Go、PHP、Rust、Python、Ruby 官方 SDK，覆盖 OAuth 授权、财务单元（Treasury Unit）、地址管理、出金/归集、审批与回调验签，供机构与企业系统快速接入开放平台网关。
 
+欢迎使用！我们希望接入托管的过程尽可能清晰、安心：同一套签名规范、同一套错误模型、同步更新的中文文档，无论你选择哪种语言，都能从容完成从授权到出金归集的每一步。
+
+## 三步接入
+
+1. **创建应用**：在开发者平台创建应用，拿到 `appId` / `appSecret`（`appSecret` 只保存在你的服务端）。
+2. **获取授权**：调用 `oauth/authorizeUrl` 生成授权地址，用户完成授权后把返回的 `authorizationId` 交给后端保存。
+3. **调用业务接口**：用 `authorizationId` 查询财务单元 / 地址、发起出金与审批；回调事件使用 SDK 内置验签。
+
+> 更多说明与示例见官网 <https://cregis-cdk.github.io> 与各 SDK 仓库的 `README.md`。
+
 ## SDK 一览
 
 | SDK | 仓库 | 安装 | 适用场景 |
@@ -119,6 +129,16 @@ client = CregisKit::OpenPlatform::Client.new(
   app_secret: 'your-app-secret'
 )
 ```
+
+## 安全与安心
+
+- **官方维护**：由 Cregis Custody 团队维护，与开放平台网关同步演进。
+- **自动签名与防重放**：Basic / Resource 签名由 SDK 自动完成（参数递归排序与网关一致），时间戳 + 随机 nonce 防重放。
+- **最小权限**：授权页按标准 Scope 勾选，网关逐接口校验权限（40310 表示授权范围不足）。
+- **回调验签**：内置 HMAC-SHA256 验签与时间窗校验，帮助拦截伪造与篡改。
+- **密钥只留在服务端**：`appSecret` 仅保存在后端；浏览器端使用 WebKit 授权页，无需接触密钥。
+- **环境隔离**：SIT 沙箱（`https://custody-sit.cregis.ae/openplatform`）与生产（`https://custody.cregis.ae/openplatform`）分离，先联调再上线。
+- **可追踪的错误**：统一错误模型保留业务码与 `traceId`，便于快速定位与沟通。
 
 ## 覆盖能力
 
