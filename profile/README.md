@@ -137,7 +137,7 @@ client = CregisKit::OpenPlatform::Client.new(
 - **最小权限**：授权页按标准 Scope 勾选，网关逐接口校验权限（40310 表示授权范围不足）。
 - **回调验签**：内置 HMAC-SHA256 验签与时间窗校验，帮助拦截伪造与篡改。
 - **密钥只留在服务端**：`appSecret` 仅保存在后端；浏览器端使用 WebKit 授权页，无需接触密钥。
-- **环境隔离**：SIT 沙箱（`https://custody-sit.cregis.ae/openplatform`）与生产（`https://custody.cregis.ae/openplatform`）分离，先联调再上线。
+- **环境隔离**：SIT 沙箱（`https://custody-sit.cregis.ae/openplatform`）、Keyfort 沙箱（`https://custody.cregis.ae/openplatform`）与 Keyfort 生产（`https://keyfort.cregis.com/openplatform`）分离，先联调、再验收、后上线。
 - **可追踪的错误**：统一错误模型保留业务码与 `traceId`，便于快速定位与沟通。
 
 ## 覆盖能力
