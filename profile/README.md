@@ -142,7 +142,7 @@ client = CregisKit::OpenPlatform::Client.new(
 
 ## 覆盖能力
 
-- **OAuth 授权**：获取授权地址、授权记录，授权页 / WebKit 返回 `authorizeId`
+- **OAuth 授权**：获取授权地址、授权记录，授权页 / WebKit 返回 `authorizationId`
 - **财务单元**：Treasury Unit、账户与地址查询、链上余额
 - **资金操作**：出金 / 归集 / 审批与任务查询
 - **回调验签**：HMAC-SHA256 回调签名校验
