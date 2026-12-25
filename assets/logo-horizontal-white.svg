@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 340" width="1180" height="340">
+  <defs>
+    <style>
+      .c-black { fill: #F8FAFC; }
+      .c-green { fill: #00A859; }
+      .c-mint { fill: #10B981; }
+      .wordmark {
+        font-family: 'DejaVu Sans', 'Liberation Sans', 'Arial Black', sans-serif;
+        font-weight: 800;
+        font-size: 116px;
+        letter-spacing: -3px;
+      }
+    </style>
+  </defs>
+  <g transform="translate(50, 30)">
+    <!-- Outer Geometric C-Hexagon Frame -->
+    <polygon class="c-black" points="140,24 226,74 204,112 140,75 84,107 84,173 140,205 204,168 226,206 140,256 40,198 40,82"/>
+    <!-- Inner 3D Isometric SDK Core Cube -->
+    <polygon class="c-mint" points="148,92 190,116 148,140 106,116"/>
+    <polygon class="c-black" points="106,116 148,140 148,188 106,164"/>
+    <polygon class="c-green" points="148,140 190,116 190,164 148,188"/>
+    <!-- Right Code Chevron / Dynamic Accent -->
+    <polygon class="c-green" points="208,122 244,122 232,136 196,136"/>
+    <polygon class="c-green" points="196,144 232,144 244,158 208,158"/>
+  </g>
+  <text x="345" y="210" class="wordmark">
+    <tspan class="c-black">Cregis</tspan><tspan class="c-green">-cdk</tspan>
+  </text>
+</svg>
