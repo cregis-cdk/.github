@@ -76,12 +76,12 @@
 <dependency>
   <groupId>io.github.cregis-cdk</groupId>
   <artifactId>openplatform-sdk</artifactId>
-  <version>1.2.9</version>
+  <version>2.0.2</version>
 </dependency>
 ```
 
 版本以 [Maven Central](https://central.sonatype.com/artifact/io.github.cregis-cdk/openplatform-sdk) 为准；也可通过 JitPack 按 tag 构建：
-`com.github.cregis-cdk:openplatform-java:<tag>`（如 `java-sdk-v1.2.9`）。
+`com.github.cregis-cdk:openplatform-java:<tag>`（如 `java-sdk-v2.0.2`）。
 
 ### Node.js
 
@@ -90,9 +90,9 @@ npm install @cregis-cdk/openplatform-node
 ```
 
 ```typescript
-import { CregisSDK } from '@cregis-cdk/openplatform-node';
+import { CregisCdkClient } from '@cregis-cdk/openplatform-node';
 
-const sdk = new CregisSDK({
+const sdk = new CregisCdkClient({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform',
   appId: 'your-app-id',
   appSecret: 'your-app-secret',
@@ -106,13 +106,13 @@ npm install @cregis-cdk/openplatform-webkit
 ```
 
 ```typescript
-import { CregisWebSDK } from '@cregis-cdk/openplatform-webkit';
+import { CregisCdkWebKit } from '@cregis-cdk/openplatform-webkit';
 ```
 
 ### Go
 
 ```go
-client, err := openplatform.NewClient(openplatform.Config{
+client, err := openplatform.NewCregisCdkClient(openplatform.Config{
     BaseURL:   "https://custody-sit.cregis.ae/openplatform",
     AppID:     "your-app-id",
     AppSecret: "your-app-secret",
@@ -122,7 +122,7 @@ client, err := openplatform.NewClient(openplatform.Config{
 ### PHP
 
 ```php
-$sdk = new CregisSDK(new Config(
+$sdk = new CregisCdkClient(new Config(
     baseUrl: 'https://custody-sit.cregis.ae/openplatform',
     appId: 'your-app-id',
     appSecret: 'your-app-secret',
@@ -137,15 +137,15 @@ let config = SdkConfig::builder()
     .app_id("your-app-id")
     .app_secret("your-app-secret")
     .build()?;
-let client = CregisClient::new(config)?;
+let client = CregisCdkClient::new(config)?;
 ```
 
 ### Python
 
 ```python
-from cregis_kit_openplatform import CregisSDK
+from cregis_kit_openplatform import CregisCdkClient
 
-sdk = CregisSDK(
+sdk = CregisCdkClient(
     base_url="https://custody-sit.cregis.ae/openplatform",
     app_id="your-app-id",
     app_secret="your-app-secret",
