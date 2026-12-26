@@ -17,25 +17,38 @@
 
 Welcome! We want custody integration to be as clear and reassuring as possible: one signing spec, one error model and synchronised Chinese/English documentation — whichever language you choose, you can comfortably complete every step from authorization to payouts and pooling.
 
-## Three-step integration
+## Integration guide for three business scenarios
 
-1. **Create an app**: create an app on the developer platform to get `appId` / `appSecret` (keep `appSecret` on your server).
-2. **Get authorization**: call `oauth/authorizeUrl` to generate the authorization URL; after the user approves, store the returned `authorizationId` on your backend.
-3. **Call business APIs**: use `authorizationId` to query treasury units / addresses and initiate payouts and approvals; verify callbacks with the SDK's built-in helpers.
+Pick the scenario that matches your enterprise identity and customer relationship in Custody; all three share the same SDKs, signing spec and callback verification.
 
-> For more details and examples, see the website <https://cregis-cdk.github.io> and each SDK repository's `README.md` / `README.en.md`.
+### Scenario 1 · Target enterprise authorizes your app
 
-## Three access modes and vault environment
+The target enterprise already has a Custody enterprise identity and authorizes your app to act on its behalf.
 
-Choose your access mode first, then decide which enterprise identity authorizes the app:
+1. Create an app and keep `appId` / `appSecret` on your server.
+2. Call `oauth/authorizeUrl` to get the authorization URL; the target enterprise approves on the authorization page.
+3. Store the returned `authorizationId` and use it to call treasury unit, address and payout APIs.
+4. The vault environment is decided by the target enterprise; verify callbacks with the SDK built-in HMAC-SHA256 helper.
 
-| Access mode | Authorization & calls | Vault environment |
-|-------------|----------------------|-------------------|
-| 1. Target enterprise authorizes your app | The target enterprise approves the authorization page; your app acts on its behalf with `authorizationId` | Decided by the target enterprise |
-| 2. Your own enterprise creates treasury units for customers | Your enterprise authorizes its own app, then creates treasury units for customers | Decided by the developer enterprise |
-| 3. Your own enterprise onboards customer enterprises | The host enterprise authorizes first, then calls `merchant/register` to create the customer enterprise, vault and project | Determined automatically by the host enterprise authorization |
+### Scenario 2 · Your own enterprise creates treasury units for customers
 
-Vault runtime environment (TEE):
+Your enterprise has a Custody account and provides vault capabilities to customers who do not need a Custody enterprise identity.
+
+1. Your enterprise creates an app and keeps `appId` / `appSecret`.
+2. Call `oauth/authorizeUrl`; your enterprise authorizes its own app and stores the returned `authorizationId`.
+3. Use `authorizationId` with `treasury/create` (or `treasury/create-custom`) to create treasury units and addresses for target customers.
+4. The vault environment is decided by your enterprise; payouts, pooling, approvals and callback verification follow the standard flow.
+
+### Scenario 3 · Your own enterprise onboards customer enterprises
+
+Your enterprise has a Custody account and the platform should create the customer enterprise, vault and project on its behalf.
+
+1. The host enterprise (your own) creates an app and completes authorization to obtain an `authorizationId`.
+2. Call `merchant/register` with the host enterprise `authorizationId` to create the customer enterprise and vault; the call returns `ecode` / `authorizedId`.
+3. Use the returned `authorizedId` to create treasury units and addresses for the customer enterprise and call business APIs.
+4. The vault environment is determined automatically by the host enterprise authorization — no environment parameters are needed; callback verification follows the standard flow.
+
+### Vault runtime environment (TEE)
 
 - **DEDICATED dedicated TEE**: enterprises created directly on the Custody platform own a dedicated TEE environment.
 - **SHARED shared TEE**: enterprises created via third-party APIs (`merchant/register`) share by authorization:
